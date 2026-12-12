@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepanshu Yadav | Data Analytics Consultant</title>
+<meta name="description" content="Senior Data Analytics Consultant based in Bangalore. Deep roots in programmatic adtech, building AI workflows for global brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #fafafa;
+    --fg: #0a0a0a;
+    --muted: #71717a;
+    --accent: #4f46e5;
+    --accent-light: #818cf8;
+    --accent-soft: #eef2ff;
+    --border: #e4e4e7;
+    --card: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  @media (max-width: 900px) { body { cursor: auto; } .cursor-dot, .cursor-ring { display: none !important; } }
+  .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .cursor-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transition: transform 0.15s; mix-blend-mode: difference; }
+  .cursor-ring { width: 40px; height: 40px; border: 1.5px solid var(--accent); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transition: width 0.3s, height 0.3s, background 0.3s; }
+  .cursor-ring.active { width: 72px; height: 72px; background: rgba(79,70,229,0.08); }
+
+  .blob { position: fixed; top: 5%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(129,140,248,0.4), rgba(167,139,250,0.2), transparent 70%); filter: blur(80px); border-radius: 50%; animation: blob 20s ease-in-out infinite; z-index: 0; pointer-events: none; }
+  .blob-2 { position: fixed; top: 50%; left: -15%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(52,211,153,0.3), rgba(134,239,172,0.15), transparent 70%); filter: blur(90px); border-radius: 50%; animation: blob 25s ease-in-out infinite reverse; z-index: 0; pointer-events: none; }
+  @keyframes blob { 0%, 100% { transform: translate(0,0) scale(1); } 33% { transform: translate(-40px,60px) scale(1.1); } 66% { transform: translate(50px,-40px) scale(0.95); } }
+
+  .shape { position: absolute; z-index: 1; pointer-events: none; }
+  .shape-1 { top: 15%; right: 5%; width: 80px; height: 80px; background: linear-gradient(135deg, #a78bfa, #4f46e5); border-radius: 20px; animation: float1 8s ease-in-out infinite; box-shadow: 0 20px 60px rgba(79,70,229,0.25); }
+  .shape-2 { top: 60%; right: 50%; width: 50px; height: 50px; background: linear-gradient(135deg, #34d399, #10b981); border-radius: 50%; animation: float2 6s ease-in-out infinite; box-shadow: 0 16px 40px rgba(16,185,129,0.25); }
+  .shape-3 { top: 25%; left: 42%; width: 40px; height: 40px; background: linear-gradient(135deg, #fde047, #fbbf24); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); animation: float3 7s ease-in-out infinite; }
+  @keyframes float1 { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(-20px,20px) rotate(45deg); } }
+  @keyframes float2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(15px,-15px) scale(1.1); } }
+  @keyframes float3 { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(10px,-20px) rotate(180deg); } }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+
+  nav { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.75); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 999px; padding: 10px 8px 10px 20px; display: flex; align-items: center; gap: 24px; z-index: 100; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04); }
+  .nav-logo { font-weight: 700; font-size: 14px; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-cta { background: var(--fg); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none; transition: transform 0.2s; }
+  .nav-cta:hover { transform: scale(1.05); }
+
+  section { padding: 140px 0 80px; position: relative; }
+  .hero { padding-top: 160px; min-height: 100vh; display: flex; align-items: center; position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; width: 100%; }
+
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); padding: 7px 16px; border-radius: 999px; font-size: 13px; color: var(--muted); margin-bottom: 32px; font-weight: 500; }
+  .pulse { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+
+  .hero h1 { font-size: clamp(40px, 5.5vw, 76px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 28px; }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-sub { font-size: clamp(16px, 1.3vw, 18px); color: var(--muted); max-width: 540px; line-height: 1.6; margin-bottom: 32px; }
+
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 14px 24px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary { background: var(--fg); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+  .btn-ghost { background: var(--card); color: var(--fg); border: 1px solid var(--border); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+  .hero-visual { position: relative; }
+  .chat-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 32px 80px rgba(79,70,229,0.12), 0 8px 24px rgba(0,0,0,0.04); overflow: hidden; width: 100%; max-width: 440px; margin-left: auto; position: relative; z-index: 2; }
+  .chat-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fafafa; }
+  .chat-dots { display: flex; gap: 6px; }
+  .chat-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .chat-dots span:nth-child(1) { background: #ff5f56; }
+  .chat-dots span:nth-child(2) { background: #ffbd2e; }
+  .chat-dots span:nth-child(3) { background: #27c93f; }
+  .chat-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+  .chat-title::before { content: '> '; color: var(--accent); }
+
+  .chat-messages { min-height: 280px; padding: 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: 320px; }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .chat-msg { padding: 10px 16px; border-radius: 18px; font-size: 14px; line-height: 1.5; max-width: 85%; animation: msgIn 0.3s ease-out; }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .user-msg { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+  .ai-msg { background: #f4f4f5; color: #27272a; align-self: flex-start; border-bottom-left-radius: 6px; }
+  .ai-msg.typing { display: flex; gap: 4px; padding: 14px 18px; }
+  .ai-msg.typing span { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; animation: typing 1.4s infinite; }
+  .ai-msg.typing span:nth-child(2) { animation-delay: 0.2s; }
+  .ai-msg.typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%, 60%, 100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+
+  .chat-input { padding: 12px 20px 20px; display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--border); background: #fafafa; }
+  .chat-input-field { flex: 1; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--fg); min-height: 20px; }
+  .chat-input-field:empty::before { content: 'Ask me anything...'; color: var(--muted); }
+  .chat-input-cursor { width: 2px; height: 16px; background: var(--accent); animation: blink 1s infinite; display: inline-block; vertical-align: text-bottom; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chat-send { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+  .status-card { position: absolute; bottom: -40px; left: -40px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.08); animation: floatCard 4s ease-in-out infinite; z-index: 3; }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .status-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #34d399); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; }
+  .status-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .status-value { font-size: 14px; font-weight: 600; margin-top: 2px; }
+
+  h2.section-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  h2.section-label::before { content: ''; width: 24px; height: 1px; background: var(--muted); }
+  h3.section-heading { font-size: clamp(32px, 4vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 48px; max-width: 800px; }
+  h3.section-heading .serif { font-weight: 400; color: var(--accent); }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-body { font-size: 17px; line-height: 1.7; color: #3f3f46; }
+  .about-body p + p { margin-top: 16px; }
+
+  .workflow-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; position: relative; overflow: hidden; }
+  .workflow-title { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; }
+  .workflow-steps { display: flex; flex-direction: column; gap: 12px; }
+  .workflow-step { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 12px; transition: transform 0.3s; }
+  .workflow-step:hover { transform: translateX(8px); }
+  .workflow-step .num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 28px; color: var(--accent); line-height: 1; min-width: 32px; }
+  .workflow-step .label { font-size: 15px; font-weight: 500; }
+  .workflow-step .desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .workflow-arrow { color: var(--accent); font-size: 18px; text-align: center; margin: -6px 0; }
+
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+  .bento-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(79,70,229,0.06), transparent 50%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .bento-card:hover::before { opacity: 1; }
+  .bento-card:hover { transform: translateY(-4px); border-color: var(--accent-light); box-shadow: 0 16px 36px rgba(79,70,229,0.1); }
+  .bento-card.wide { grid-column: span 2; }
+  .bento-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent-light)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; margin-bottom: 20px; font-size: 18px; box-shadow: 0 8px 20px rgba(79,70,229,0.2); }
+  .bento-card h4 { font-size: 20px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .bento-card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .bento-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bento-tag { font-size: 12px; padding: 4px 10px; background: #f4f4f5; border-radius: 6px; color: #52525b; font-weight: 500; }
+
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; perspective: 1200px; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transform-style: preserve-3d; transition: transform 0.15s ease-out, box-shadow 0.3s; will-change: transform; cursor: none; position: relative; }
+  .project-card:hover { box-shadow: 0 32px 64px rgba(79,70,229,0.15); }
+  .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .project-thumb svg { width: 100%; height: 100%; }
+  .project-body { padding: 28px 32px; position: relative; }
+  .project-body::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(79,70,229,0.08), transparent 40%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .project-card:hover .project-body::before { opacity: 1; }
+  .project-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; font-weight: 700; }
+  .project-card h4 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .project-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .project-stack { margin-top: 18px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .project-stack span { font-size: 11px; padding: 4px 10px; background: #f4f4f5; border-radius: 999px; color: #52525b; font-weight: 500; }
+
+  .thumb-auto { background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
+  .thumb-llm { background: linear-gradient(135deg, #fdf4ff, #fae8ff); }
+  .thumb-analytics { background: linear-gradient(135deg, #ecfeff, #cffafe); }
+  .thumb-agent { background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+
+  .exp-list { display: grid; gap: 0; }
+  .exp-item { display: grid; grid-template-columns: 160px 1fr auto; gap: 32px; padding: 24px 0; border-top: 1px solid var(--border); transition: padding-left 0.3s; align-items: start; }
+  .exp-item:hover { padding-left: 16px; }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-date { font-size: 14px; color: var(--muted); font-weight: 500; font-family: 'JetBrains Mono', monospace; }
+  .exp-item h4 { font-size: 20px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .exp-item p { color: var(--muted); font-size: 14px; max-width: 480px; }
+  .exp-badge { font-size: 11px; padding: 4px 12px; background: #f0fdf4; color: #166534; border-radius: 999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .contact { padding-bottom: 100px; }
+  .contact-card { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%); border-radius: 32px; padding: 80px 56px; color: #fff; position: relative; overflow: hidden; }
+  .contact-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(167,139,250,0.5), transparent 70%); filter: blur(60px); }
+  .contact-card::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(52,211,153,0.3), transparent 70%); filter: blur(60px); }
+  .contact-card h3 { font-size: clamp(32px, 4.5vw, 54px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 20px; position: relative; max-width: 640px; line-height: 1.08; }
+  .contact-card h3 .serif { font-weight: 400; color: #c7d2fe; }
+  .contact-card p { color: #c7d2fe; font-size: 17px; margin-bottom: 36px; max-width: 560px; position: relative; line-height: 1.55; }
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
+  .contact-links a { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); color: #fff; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-size: 14px; font-weight: 500; transition: background 0.2s, transform 0.2s; }
+  .contact-links a:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  .contact-links a.primary { background: #fff; color: var(--accent); }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; text-align: center; position: relative; z-index: 2; }
+
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .bento { grid-template-columns: 1fr; }
+    .bento-card.wide { grid-column: span 1; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .exp-badge { justify-self: start; }
+    .status-card { left: 10px; bottom: -30px; }
+    .shape-3 { display: none; }
+    .shape-1 { right: 10px; top: 8%; width: 60px; height: 60px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    nav { top: 16px; padding: 8px 6px 8px 16px; gap: 12px; }
+    .nav-logo { display: none; }
+    .nav-links { gap: 12px; }
+    .nav-cta { padding: 6px 12px; font-size: 12px; }
+    section { padding: 80px 0 40px; }
+    .hero { padding-top: 100px; min-height: auto; }
+    .contact-card { padding: 48px 28px; border-radius: 24px; }
+    .project-body { padding: 24px; }
+    .project-thumb { height: 140px; }
+    .blob, .blob-2 { opacity: 0.5; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="blob"></div>
+<div class="blob-2"></div>
+
+<nav>
+  <div class="nav-logo">DY</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Stack</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <a href="#contact" class="nav-cta">Let's talk</a>
+</nav>
+
+<main class="container">
+  <section class="hero">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="pulse"></span> Available for select opportunities, 2026</div>
+        <h1>Translating data into decisions. Now with <span class="accent serif">AI</span>.</h1>
+        <p class="hero-sub">Senior Data Analytics Consultant with deep roots in programmatic adtech. Five years at MiQ Digital designing measurement frameworks, strategy decks, and AI workflows for global brands.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Work <span>&rarr;</span></a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-dots"><span></span><span></span><span></span></div>
+            <div class="chat-title">ask.deepanshu.ai</div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-input">
+            <div class="chat-input-field" id="chatInput"></div>
+            <span class="chat-input-cursor"></span>
+            <div class="chat-send">&uarr;</div>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="status-icon">&#9673;</div>
+          <div>
+            <div class="status-label">Last shipped</div>
+            <div class="status-value">Multi-agent pipeline, today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2 class="section-label">About</h2>
+    <h3 class="section-heading">An analytics consultant, now <span class="serif">talking to machines</span>.</h3>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>I'm Deepanshu, a Senior Data Analytics Consultant based in Bangalore, India. For the past five years I've been at MiQ Digital, where I lead analytics engagements for North East US clients across CPG, Travel, Healthcare, and Entertainment.</p>
+        <p>My craft sits at the intersection of three disciplines: strategic storytelling, large-scale analytics, and now AI. I build measurement frameworks that answer the "so what", pipelines that answer it at scale, and increasingly, LLM workflows that answer it autonomously.</p>
+        <p>I like problems where data meets strategy. And I like shipping tools that make my teams faster.</p>
+      </div>
+      <div class="workflow-card">
+        <div class="workflow-title">// how I think about work</div>
+        <div class="workflow-steps">
+          <div class="workflow-step">
+            <div class="num">01</div>
+            <div>
+              <div class="label">Raw data</div>
+              <div class="desc">Billions of impressions, pixels, commerce signals</div>
+            </div>
+          </div>
+          <div class="workflow-arrow">&darr;</div>
+          <div class="workflow-step">
+            <div class="num">02</div>
+            <div>
+              <div class="label">Analytics craft</div>
+              <div class="desc">PySpark, SQL, Databricks, measurement design</div>
+            </div>
+          </div>
+          <div class="workflow-arrow">&darr;</div>
+          <div class="workflow-step">
+            <div class="num">03</div>
+            <div>
+              <div class="label">AI amplification</div>
+              <div class="desc">LLMs, RAG, multi-agent workflows</div>
+            </div>
+          </div>
+          <div class="workflow-arrow">&darr;</div>
+          <div class="workflow-step">
+            <div class="num">04</div>
+            <div>
+              <div class="label">Client decisions</div>
+              <div class="desc">Strategy decks, dashboards, revenue moves</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2 class="section-label">Stack</h2>
+    <h3 class="section-heading">The toolkit <span class="serif">I build with</span>.</h3>
+    <div class="bento">
+      <div class="bento-card wide">
+        <div class="bento-icon">&#9670;</div>
+        <h4>Analytics and Data</h4>
+        <p>Large-scale transformations, measurement frameworks, and the storytelling layer that turns numbers into direction.</p>
+        <div class="bento-tags">
+          <span class="bento-tag">PySpark</span>
+          <span class="bento-tag">SQL</span>
+          <span class="bento-tag">Databricks</span>
+          <span class="bento-tag">AWS S3</span>
+          <span class="bento-tag">Looker</span>
+        </div>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon">Py</div>
+        <h4>Python</h4>
+        <p>Automation, modeling, and workflow glue.</p>
+        <div class="bento-tags">
+          <span class="bento-tag">pandas</span>
+          <span class="bento-tag">scikit</span>
+          <span class="bento-tag">FastAPI</span>
+        </div>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon">AI</div>
+        <h4>AI and LLM</h4>
+        <p>RAG, multi-agent systems, applied LLM workflows.</p>
+        <div class="bento-tags">
+          <span class="bento-tag">OpenAI</span>
+          <span class="bento-tag">Gemini</span>
+          <span class="bento-tag">Claude</span>
+          <span class="bento-tag">LangChain</span>
+        </div>
+      </div>
+      <div class="bento-card wide">
+        <div class="bento-icon">&#9672;</div>
+        <h4>Media and Strategy</h4>
+        <p>DSP ecosystems and cross-channel measurement across CPG, Travel, Healthcare, QSR, and Entertainment verticals.</p>
+        <div class="bento-tags">
+          <span class="bento-tag">RMN</span>
+          <span class="bento-tag">TTD</span>
+          <span class="bento-tag">DV360</span>
+          <span class="bento-tag">Xandr</span>
+          <span class="bento-tag">Yahoo DSP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2 class="section-label">Selected Work</h2>
+    <h3 class="section-heading">Things I've <span class="serif">shipped</span>.</h3>
+    <div class="projects-grid" id="projectsGrid">
+
+      <div class="project-card">
+        <div class="project-thumb thumb-auto">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+            </defs>
+            <g opacity="0.15"><path d="M0 40 L400 40 M0 80 L400 80 M0 120 L400 120 M40 0 L40 180 M80 0 L80 180 M120 0 L120 180 M160 0 L160 180 M200 0 L200 180 M240 0 L240 180 M280 0 L280 180 M320 0 L320 180 M360 0 L360 180" stroke="#4f46e5" stroke-width="0.5"/></g>
+            <circle cx="60" cy="90" r="24" fill="url(#g1)"/>
+            <text x="60" y="95" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter">S3</text>
+            <circle cx="160" cy="90" r="20" fill="url(#g1)" opacity="0.8"/>
+            <text x="160" y="94" text-anchor="middle" fill="#fff" font-size="9" font-weight="600" font-family="Inter">ETL</text>
+            <circle cx="240" cy="90" r="20" fill="url(#g1)" opacity="0.8"/>
+            <text x="240" y="94" text-anchor="middle" fill="#fff" font-size="9" font-weight="600" font-family="Inter">TXN</text>
+            <circle cx="340" cy="90" r="24" fill="url(#g1)"/>
+            <text x="340" y="95" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter">BI</text>
+            <path d="M84 90 L140 90" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M180 90 L220 90" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M260 90 L316 90" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Automation</div>
+          <h4>Weekly Reporting Automation</h4>
+          <p>Automated weekly performance reports across 50+ brand accounts. Cut analyst lift from 20 hours to zero, with alerts baked in for anomalies.</p>
+          <div class="project-stack"><span>PySpark</span><span>Databricks</span><span>S3</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb thumb-llm">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+            </defs>
+            <rect x="40" y="40" width="70" height="90" rx="6" fill="#fff" stroke="#c084fc" stroke-width="1.5"/>
+            <rect x="52" y="34" width="70" height="90" rx="6" fill="#fff" stroke="#c084fc" stroke-width="1.5"/>
+            <rect x="64" y="28" width="70" height="90" rx="6" fill="#fff" stroke="#8b5cf6" stroke-width="1.5"/>
+            <line x1="74" y1="46" x2="124" y2="46" stroke="#a1a1aa" stroke-width="1.5"/>
+            <line x1="74" y1="58" x2="124" y2="58" stroke="#a1a1aa" stroke-width="1.5"/>
+            <line x1="74" y1="70" x2="110" y2="70" stroke="#a1a1aa" stroke-width="1.5"/>
+            <line x1="74" y1="82" x2="124" y2="82" stroke="#a1a1aa" stroke-width="1.5"/>
+            <line x1="74" y1="94" x2="104" y2="94" stroke="#a1a1aa" stroke-width="1.5"/>
+            <path d="M156 78 L196 78 M188 72 L196 78 L188 84" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+            <polygon points="250,30 310,30 340,78 310,126 250,126 220,78" fill="url(#g2)"/>
+            <text x="280" y="84" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="Inter">AI</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">LLM / RAG</div>
+          <h4>Client Intelligence RAG</h4>
+          <p>RAG system over 10 years of client briefs and research. Analysts query in natural language, get cited answers in 3 seconds.</p>
+          <div class="project-stack"><span>Python</span><span>OpenAI</span><span>FAISS</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb thumb-analytics">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+            </defs>
+            <rect x="60" y="100" width="36" height="50" rx="4" fill="url(#g3)" opacity="0.9"/>
+            <rect x="110" y="70" width="36" height="80" rx="4" fill="url(#g3)"/>
+            <rect x="160" y="45" width="36" height="105" rx="4" fill="url(#g3)" opacity="0.95"/>
+            <rect x="210" y="85" width="36" height="65" rx="4" fill="url(#g3)" opacity="0.85"/>
+            <rect x="260" y="30" width="36" height="120" rx="4" fill="url(#g3)"/>
+            <rect x="310" y="60" width="36" height="90" rx="4" fill="url(#g3)" opacity="0.9"/>
+            <path d="M78 120 Q128 90 178 70 T278 50 T328 90" stroke="#0e7490" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <circle cx="78" cy="120" r="4" fill="#0e7490"/>
+            <circle cx="128" cy="90" r="4" fill="#0e7490"/>
+            <circle cx="178" cy="70" r="4" fill="#0e7490"/>
+            <circle cx="228" cy="100" r="4" fill="#0e7490"/>
+            <circle cx="278" cy="50" r="4" fill="#0e7490"/>
+            <circle cx="328" cy="90" r="4" fill="#0e7490"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">Analytics</div>
+          <h4>Unified Measurement Dashboard</h4>
+          <p>Cross-channel measurement for a Fortune 500 CPG. Four channels, one score, real-time, deployed to the C-suite.</p>
+          <div class="project-stack"><span>SQL</span><span>Databricks</span><span>Looker</span></div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb thumb-agent">
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+            </defs>
+            <circle cx="200" cy="90" r="30" fill="url(#g4)"/>
+            <text x="200" y="95" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter">ORCH</text>
+            <circle cx="90" cy="45" r="22" fill="#fff" stroke="#10b981" stroke-width="2"/>
+            <text x="90" y="50" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700" font-family="Inter">RSRCH</text>
+            <circle cx="90" cy="135" r="22" fill="#fff" stroke="#10b981" stroke-width="2"/>
+            <text x="90" y="140" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700" font-family="Inter">CHART</text>
+            <circle cx="310" cy="45" r="22" fill="#fff" stroke="#10b981" stroke-width="2"/>
+            <text x="310" y="50" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700" font-family="Inter">WRITE</text>
+            <circle cx="310" cy="135" r="22" fill="#fff" stroke="#10b981" stroke-width="2"/>
+            <text x="310" y="140" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700" font-family="Inter">QA</text>
+            <line x1="109" y1="56" x2="174" y2="80" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="109" y1="124" x2="174" y2="100" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="291" y1="56" x2="226" y2="80" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="291" y1="124" x2="226" y2="100" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div class="project-tag">AI Agents</div>
+          <h4>Multi-Agent Deck Builder</h4>
+          <p>Multi-agent system that drafts pitch decks end to end. Research agent, chart agent, narrative agent, QA agent, orchestrator on top.</p>
+          <div class="project-stack"><span>Python</span><span>Claude</span><span>Agents</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="section-label">Experience</h2>
+    <h3 class="section-heading">A <span class="serif">timeline</span>, briefly.</h3>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">2024 to Now</div>
+        <div><h4>Lead Analyst, MiQ Digital</h4><p>Leading data and AI workflow automation for North East US clients. Focus on LLM pipelines, measurement, and strategy.</p></div>
+        <div class="exp-badge">Current</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2022 to 2024</div>
+        <div><h4>Senior Analyst, MiQ Digital</h4><p>RMN strategy, DSP analytics, and audience segmentation across CPG and Travel verticals.</p></div>
+        <div></div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">2021 to 2022</div>
+        <div><h4>Analyst, MiQ Digital</h4><p>Campaign performance, competitor intelligence, and QBR builds.</p></div>
+        <div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <div class="contact-card">
+      <h3>Let's build something <span class="serif">together</span>.</h3>
+      <p>Open to senior data and AI roles, remote collaborations, and interesting side projects. Fastest way to reach me is email.</p>
+      <div class="contact-links">
+        <a href="mailto:yaddeepanshu1@gmail.com" class="primary">yaddeepanshu1@gmail.com</a>
+        <a href="https://www.linkedin.com/in/deepanshu-yadav97/">LinkedIn</a>
+        <a href="https://github.com/deepanshuyadav97">GitHub</a>
+        <a href="tel:+919149780870">+91 91497 80870</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Built in Bangalore / Last updated 12/12/26
+</footer>
+
+<script>
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(${rx - 20}px, ${ry - 20}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .project-card, .bento-card, .workflow-step').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('active'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+  });
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width - 0.5) * 2;
+      const py = (y / rect.height - 0.5) * 2;
+      card.style.transform = `rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateZ(20px) scale(1.02)`;
+      const body = card.querySelector('.project-body');
+      if (body) {
+        body.style.setProperty('--mx', `${x}px`);
+        body.style.setProperty('--my', `${y}px`);
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0) rotateX(0) translateZ(0) scale(1)';
+    });
+  });
+
+  document.querySelectorAll('.bento-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== Chat box animation =====
+  const qa = [
+    { q: "who are you?", a: "Deepanshu Yadav. Senior Data Analytics Consultant based in Bangalore. I help global brands turn complex datasets into decisions that move revenue." },
+    { q: "what do you work on?", a: "Lead analytics at MiQ Digital, deep in programmatic adtech. I design measurement frameworks, ship strategy decks, and build LLM workflows that automate how teams reason about data." },
+    { q: "why hire you?", a: "Five years of shipped work across data, strategy, and AI. Fluent in Python, SQL, Databricks, and multi-agent systems. I move fast and I ship." }
+  ];
+
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('chatMessages');
+  let qaIdx = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function typeInInput(text) {
+    input.textContent = '';
+    for (const c of text) {
+      input.textContent += c;
+      await sleep(55 + Math.random() * 40);
+    }
+  }
+  function addMsg(text, cls) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + cls;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+  function addTyping() {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ai-msg typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+  async function streamAnswer(text) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ai-msg';
+    messages.appendChild(div);
+    for (const c of text) {
+      div.textContent += c;
+      messages.scrollTop = messages.scrollHeight;
+      await sleep(14 + Math.random() * 8);
+    }
+    return div;
+  }
+  async function runChatLoop() {
+    while (true) {
+      const pair = qa[qaIdx];
+      await typeInInput(pair.q);
+      await sleep(600);
+      addMsg(pair.q, 'user-msg');
+      input.textContent = '';
+      await sleep(500);
+      const typingEl = addTyping();
+      await sleep(900);
+      typingEl.remove();
+      await streamAnswer(pair.a);
+      await sleep(5500);
+      messages.style.transition = 'opacity 0.4s';
+      messages.style.opacity = '0';
+      await sleep(400);
+      messages.innerHTML = '';
+      messages.style.opacity = '1';
+      qaIdx = (qaIdx + 1) % qa.length;
+      await sleep(400);
+    }
+  }
+  runChatLoop();
+</script>
+</body>
+</html>
